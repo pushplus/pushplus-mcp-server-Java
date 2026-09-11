@@ -6,7 +6,7 @@ pushplus是一个集成了微信、QQ机器人、短信、邮件、企业微信�
 
 本项目基于 Spring AI MCP，通过 stdio 为 AI 大模型提供：
 1. 消息发送（`/send`、`/batchSend`）
-2. 全量开放接口（`/open/**`，约 79 个工具）
+2. 全量开放接口（`/open/**`，约 90 个工具）
 
 ## 环境变量
 
@@ -32,7 +32,7 @@ pushplus是一个集成了微信、QQ机器人、短信、邮件、企业微信�
 | `batchSend` | `POST /batchSend` |
 
 ### 开放接口（命名：`openXxx`）
-覆盖模块：auth / user / message / token / topic / topicUser / friend / webhook / setting / pre / mail / mp / cp / clawBot / qqBot / file / userImage / pay。
+覆盖模块：auth / user / message / token / topic / topicUser / friend / webhook / setting / pre / forwardRule / forwardLog / mail / mp / cp / clawBot / qqBot / file / userImage / pay。
 
 常用示例：
 - `openGetAccessKey`：换取 access-key（排查用）
@@ -40,6 +40,8 @@ pushplus是一个集成了微信、QQ机器人、短信、邮件、企业微信�
 - `openMessageSendResult`：按 shortCode 查发送结果
 - `openWebhookList` / `openTopicList`：配置查询
 - `openQqBotGetBindLink` / `openQqBotInfo` / `openQqBotGroupList` / `openQqBotAdd`：QQ 机器人绑定与群配置
+- `openForwardRuleList` / `openForwardRuleAdd` / `openForwardRuleTest` / `openForwardRuleSaveSetting`：消息规则（需会员）
+- `openForwardLogList` / `openForwardLogDetail`：消息规则触发记录
 
 破坏性操作（删除/提现/解绑等）已在 description 中标注「高风险」。
 
@@ -51,7 +53,7 @@ pushplus是一个集成了微信、QQ机器人、短信、邮件、企业微信�
 ```bash
 PUSHPLUS_TOKEN=你的token \
 PUSHPLUS_SECRET_KEY=你的secretKey \
-java -Dlogging.pattern.console= -jar pushplus-mcp-1.0.7.jar
+java -Dlogging.pattern.console= -jar pushplus-mcp-1.0.8.jar
 ```
 
 ## Cursor 中使用
@@ -64,7 +66,7 @@ java -Dlogging.pattern.console= -jar pushplus-mcp-1.0.7.jar
       "args": [
         "-Dlogging.pattern.console=",
         "-jar",
-        "/path/to/pushplus-mcp-1.0.7.jar"
+        "/path/to/pushplus-mcp-1.0.8.jar"
       ],
       "env": {
         "PUSHPLUS_TOKEN": "替换为自己的token",

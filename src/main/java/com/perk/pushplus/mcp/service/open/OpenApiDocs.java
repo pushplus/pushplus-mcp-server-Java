@@ -17,6 +17,16 @@ final class OpenApiDocs {
             "channel: wechat/cp/webhook/mail/sms/voice/extension/qq";
     static final String TOPIC_TYPE =
             "topicType:0普通群组;1积分群组;2公开群组";
+    static final String FORWARD_SOURCE =
+            "sourceType:0全部,1消息接口,2邮件";
+    static final String FORWARD_MODE =
+            "mode:0关闭(推送与原来一致),1开启且未命中仍按默认推送,2开启且未命中不推送";
+    static final String FORWARD_MATCH =
+            "matchResult:0条件不满足,1已转发,2频率限制,3不在触发时间段,4执行异常";
+    static final String FORWARD_VAR_SOURCE =
+            "变量sourceType:1请求头,2Query,3请求体,4URL路径,5主题(邮件)";
+    static final String FORWARD_EXTRACT =
+            "extractType:1序列化数据,2正则,3JSONPath,4原始全文";
 
     private OpenApiDocs() {
     }

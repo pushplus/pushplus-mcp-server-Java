@@ -5,6 +5,8 @@ import com.perk.pushplus.mcp.service.open.OpenAuthService;
 import com.perk.pushplus.mcp.service.open.OpenChannelService;
 import com.perk.pushplus.mcp.service.open.OpenClawBotService;
 import com.perk.pushplus.mcp.service.open.OpenFileService;
+import com.perk.pushplus.mcp.service.open.OpenForwardLogService;
+import com.perk.pushplus.mcp.service.open.OpenForwardRuleService;
 import com.perk.pushplus.mcp.service.open.OpenFriendService;
 import com.perk.pushplus.mcp.service.open.OpenMessageService;
 import com.perk.pushplus.mcp.service.open.OpenPayService;
@@ -44,6 +46,8 @@ public class PushplusMcpApplication {
             OpenWebhookService openWebhookService,
             OpenSettingService openSettingService,
             OpenPreService openPreService,
+            OpenForwardRuleService openForwardRuleService,
+            OpenForwardLogService openForwardLogService,
             OpenChannelService openChannelService,
             OpenClawBotService openClawBotService,
             OpenQqBotService openQqBotService,
@@ -62,6 +66,8 @@ public class PushplusMcpApplication {
                         openWebhookService,
                         openSettingService,
                         openPreService,
+                        openForwardRuleService,
+                        openForwardLogService,
                         openChannelService,
                         openClawBotService,
                         openQqBotService,

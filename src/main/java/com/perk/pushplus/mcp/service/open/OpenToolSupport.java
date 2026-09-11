@@ -32,6 +32,26 @@ abstract class OpenToolSupport {
         return map;
     }
 
+    protected Object parseJsonOrNull(String raw) {
+        if (raw == null || raw.isBlank()) {
+            return null;
+        }
+        String trimmed = raw.trim();
+        if (trimmed.startsWith("[")) {
+            return JSONUtil.parseArray(trimmed);
+        }
+        if (trimmed.startsWith("{")) {
+            return JSONUtil.parseObj(trimmed);
+        }
+        return trimmed;
+    }
+
+    protected void putIfPresent(JSONObject body, String key, Object value) {
+        if (value != null) {
+            body.set(key, value);
+        }
+    }
+
     protected JSONObject pageBody(Integer current, Integer pageSize, Object params) {
         JSONObject body = new JSONObject();
         body.set("current", current == null ? 1 : current);
