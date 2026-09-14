@@ -24,7 +24,7 @@ public class PushplusService {
     private static final String TEMPLATE_ENUM =
             "html/txt/json/markdown/cloudMonitor/jenkins/route/pay/order/verify/form/doc/excel/webdiff";
     private static final String CHANNEL_ENUM =
-            "wechat/webhook/cp/mail/sms/voice/extension/app/clawbot/qq";
+            "wechat/webhook/cp/mail/sms/voice/extension/app/clawbot/cmcc/qq";
     private static final int SEND_TIMEOUT_MS = 10000;
     private static final int BATCH_SEND_TIMEOUT_MS = 15000;
 

@@ -32,13 +32,14 @@ pushplus是一个集成了微信、QQ机器人、短信、邮件、企业微信�
 | `batchSend` | `POST /batchSend` |
 
 ### 开放接口（命名：`openXxx`）
-覆盖模块：auth / user / message / token / topic / topicUser / friend / webhook / setting / pre / forwardRule / forwardLog / mail / mp / cp / clawBot / qqBot / file / userImage / pay。
+覆盖模块：auth / user / message / token / topic / topicUser / friend / webhook / setting / pre / forwardRule / forwardLog / mail / mp / cp / clawBot / cmcc / qqBot / file / userImage / pay。
 
 常用示例：
 - `openGetAccessKey`：换取 access-key（排查用）
 - `openUserMyInfo`：个人资料
 - `openMessageSendResult`：按 shortCode 查发送结果
 - `openWebhookList` / `openTopicList`：配置查询
+- `openCmccBind` / `openCmccInfo` / `openCmccUnbind` / `openCmccTest`：新消息ClawBot 绑定与测试
 - `openQqBotGetBindLink` / `openQqBotInfo` / `openQqBotGroupList` / `openQqBotAdd`：QQ 机器人绑定与群配置
 - `openForwardRuleList` / `openForwardRuleAdd` / `openForwardRuleTest` / `openForwardRuleSaveSetting`：消息规则（需会员）
 - `openForwardLogList` / `openForwardLogDetail`：消息规则触发记录

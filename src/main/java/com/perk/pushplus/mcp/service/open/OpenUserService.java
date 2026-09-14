@@ -35,7 +35,8 @@ public class OpenUserService extends OpenToolSupport {
 
     @Tool(description = "GET /open/user/sendCount - 查询当日消息接口请求次数。无请求参数。"
             + OpenApiDocs.RESULT
-            + "data: wechatSendCount,cpSendCount,webhookSendCount,mailSendCount。")
+            + "data: wechatSendCount,cpSendCount,webhookSendCount,mailSendCount,smsSendCount,"
+            + "extensionCount,voiceSendCount,appSendCount,clawBotSendCount,qqBotSendCount,cmccSendCount。")
     public String openUserSendCount() {
         return run(() -> openApiClient.get("/open/user/sendCount", null));
     }

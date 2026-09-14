@@ -4,6 +4,7 @@ import com.perk.pushplus.mcp.service.PushplusService;
 import com.perk.pushplus.mcp.service.open.OpenAuthService;
 import com.perk.pushplus.mcp.service.open.OpenChannelService;
 import com.perk.pushplus.mcp.service.open.OpenClawBotService;
+import com.perk.pushplus.mcp.service.open.OpenCmccService;
 import com.perk.pushplus.mcp.service.open.OpenFileService;
 import com.perk.pushplus.mcp.service.open.OpenForwardLogService;
 import com.perk.pushplus.mcp.service.open.OpenForwardRuleService;
@@ -50,6 +51,7 @@ public class PushplusMcpApplication {
             OpenForwardLogService openForwardLogService,
             OpenChannelService openChannelService,
             OpenClawBotService openClawBotService,
+            OpenCmccService openCmccService,
             OpenQqBotService openQqBotService,
             OpenFileService openFileService,
             OpenPayService openPayService) {
@@ -70,6 +72,7 @@ public class PushplusMcpApplication {
                         openForwardLogService,
                         openChannelService,
                         openClawBotService,
+                        openCmccService,
                         openQqBotService,
                         openFileService,
                         openPayService

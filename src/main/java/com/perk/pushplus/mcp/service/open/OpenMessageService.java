@@ -15,13 +15,13 @@ public class OpenMessageService extends OpenToolSupport {
 
     @Tool(description = "POST /open/message/list - 分页查询消息列表。"
             + OpenApiDocs.PAGE_REQ + OpenApiDocs.RESULT + OpenApiDocs.PAGE_RESP
-            + "list项: channel(wechat/mail/cp/webhook), messageType(1一对一/2一对多),"
+            + "list项: channel(wechat/mail/cp/webhook/clawbot/cmcc/qq等), messageType(1一对一/2一对多),"
             + "shortCode(短链码可查发送结果), title, topicName(一对多才有), updateTime。")
     public String openMessageList(
             @ToolParam(description = "当前所在分页数，默认1", required = false) Integer current,
             @ToolParam(description = "每页大小，默认20，最大50", required = false) Integer pageSize,
             @ToolParam(description = "是否已读（扩展筛选）", required = false) Integer isRead,
-            @ToolParam(description = "发送渠道；wechat/mail/cp/webhook", required = false) String channel,
+            @ToolParam(description = "发送渠道；wechat/mail/cp/webhook/clawbot/cmcc/qq", required = false) String channel,
             @ToolParam(description = "消息类型；1-一对一，2-一对多", required = false) Integer messageType) {
         JSONObject params = new JSONObject();
         params.set("isRead", isRead);

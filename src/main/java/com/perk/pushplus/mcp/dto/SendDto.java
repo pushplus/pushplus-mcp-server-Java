@@ -26,7 +26,7 @@ public class SendDto implements Serializable {
     @ToolParam(description = "发送模板，默认html。枚举：html(默认HTML),txt(纯文本),json(JSON展示),markdown(Markdown),cloudMonitor(阿里云监控),jenkins(Jenkins插件),route(路由器插件),pay(支付成功),order(订单支付成功),verify(实名认证),form(表单，需pushId),doc(文档，需pushId),excel(表格，需pushId),webdiff(网页差异对比，需pushId)", required = false)
     private String template;
 
-    @ToolParam(description = "发送渠道，默认wechat。枚举：wechat(微信公众号),webhook(第三方webhook),cp(企业微信应用),mail(邮箱),sms(短信),voice(语音),extension(插件),app(App),clawbot(微信ClawBot),qq(QQ机器人)。batchSend时多个渠道用逗号隔开，最多5个", required = false)
+    @ToolParam(description = "发送渠道，默认wechat。枚举：wechat(微信公众号),webhook(第三方webhook),cp(企业微信应用),mail(邮箱),sms(短信),voice(语音),extension(插件),app(App),clawbot(微信ClawBot),cmcc(新消息ClawBot),qq(QQ机器人)。batchSend时多个渠道用逗号隔开，最多5个", required = false)
     private String channel;
 
     @ToolParam(description = "webhook编码（非URL），channel为webhook/cp/mail等时使用", required = false)
