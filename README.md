@@ -55,7 +55,7 @@ pushplus是一个集成了微信、QQ机器人、短信、邮件、企业微信�
 ```bash
 PUSHPLUS_TOKEN=你的token \
 PUSHPLUS_SECRET_KEY=你的secretKey \
-java -Dlogging.pattern.console= -jar pushplus-mcp-1.0.10.jar
+java -Dlogging.pattern.console= -jar pushplus-mcp-1.1.0.jar
 ```
 
 ## Cursor 中使用
@@ -68,7 +68,7 @@ java -Dlogging.pattern.console= -jar pushplus-mcp-1.0.10.jar
       "args": [
         "-Dlogging.pattern.console=",
         "-jar",
-        "/path/to/pushplus-mcp-1.0.10.jar"
+        "/path/to/pushplus-mcp-1.1.0.jar"
       ],
       "env": {
         "PUSHPLUS_TOKEN": "替换为自己的token",
