@@ -42,7 +42,7 @@ public class PushplusService {
             "template(发送模板，可选，默认html，支持：" + TEMPLATE_ENUM + ")，" +
             "channel(发送渠道，可选，默认wechat，支持：" + CHANNEL_ENUM + ")，" +
             "webhook(webhook编码，可选，非URL)，" +
-            "option(渠道配置参数，可选，与webhook等价；qq渠道不填发给自己，填群配置编码发到对应QQ群)，" +
+            "option(渠道配置参数，可选，与webhook等价；qq渠道不填由默认机器人发给自己，填配置编码发到对应QQ群或用指定机器人发给自己)，" +
             "callbackUrl(发送结果回调地址，可选)，" +
             "timestamp(毫秒时间戳字符串，可选)，" +
             "to(好友令牌/企微用户id，可选，多人逗号分隔)，" +

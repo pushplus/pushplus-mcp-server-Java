@@ -32,7 +32,7 @@ public class SendDto implements Serializable {
     @ToolParam(description = "webhook编码（非URL），channel为webhook/cp/mail等时使用", required = false)
     private String webhook;
 
-    @ToolParam(description = "渠道配置参数(原webhook参数)，与webhook等价；qq渠道不填则发给自己，填群配置编码则发到对应QQ群；batchSend时多个用逗号隔开，与channel一一对应。如：\",config1,\"", required = false)
+    @ToolParam(description = "渠道配置参数(原webhook参数)，与webhook等价；qq渠道不填则由默认机器人发给自己，填配置编码则发到对应QQ群或用指定机器人发给自己；batchSend时多个用逗号隔开，与channel一一对应。如：\",config1,\"", required = false)
     private String option;
 
     @ToolParam(description = "发送结果回调地址", required = false)

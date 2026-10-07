@@ -40,7 +40,8 @@ pushplus是一个集成了微信、QQ机器人、短信、邮件、企业微信�
 - `openMessageSendResult`：按 shortCode 查发送结果
 - `openWebhookList` / `openTopicList`：配置查询
 - `openCmccBind` / `openCmccInfo` / `openCmccUnbind` / `openCmccTest`：新消息ClawBot 绑定与测试
-- `openQqBotGetBindLink` / `openQqBotInfo` / `openQqBotGroupList` / `openQqBotAdd`：QQ 机器人绑定与群配置
+- `openQqBotMyBots` / `openQqBotGetBindLink` / `openQqBotInfo` / `openQqBotSetDefault` / `openQqBotGroupList` / `openQqBotAdd`：QQ 机器人绑定、默认机器人与配置（绑定类工具支持 `botAppId` 指定自有机器人）
+- `openQqBotCustomBotPreview` / `openQqBotCustomBotAdd` / `openQqBotCustomBotEdit` / `openQqBotCustomBotRefresh` / `openQqBotCustomBotDelete`：QQ 自有机器人管理
 - `openForwardRuleList` / `openForwardRuleAdd` / `openForwardRuleTest` / `openForwardRuleSaveSetting`：消息规则（需会员）
 - `openForwardLogList` / `openForwardLogDetail`：消息规则触发记录
 
@@ -54,7 +55,7 @@ pushplus是一个集成了微信、QQ机器人、短信、邮件、企业微信�
 ```bash
 PUSHPLUS_TOKEN=你的token \
 PUSHPLUS_SECRET_KEY=你的secretKey \
-java -Dlogging.pattern.console= -jar pushplus-mcp-1.0.9.jar
+java -Dlogging.pattern.console= -jar pushplus-mcp-1.0.10.jar
 ```
 
 ## Cursor 中使用
@@ -67,7 +68,7 @@ java -Dlogging.pattern.console= -jar pushplus-mcp-1.0.9.jar
       "args": [
         "-Dlogging.pattern.console=",
         "-jar",
-        "/path/to/pushplus-mcp-1.0.9.jar"
+        "/path/to/pushplus-mcp-1.0.10.jar"
       ],
       "env": {
         "PUSHPLUS_TOKEN": "替换为自己的token",
