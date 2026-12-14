@@ -1,7 +1,7 @@
 package com.perk.pushplus.mcp.service.open;
 
 /**
- * 开放接口文档字段说明常量（对齐 https://www.pushplus.plus/doc/guide/openApi.html V1.19）
+ * 开放接口文档字段说明常量（对齐 https://www.pushplus.plus/doc/guide/openApi.html V1.21）
  */
 final class OpenApiDocs {
 
@@ -12,11 +12,11 @@ final class OpenApiDocs {
     static final String PAGE_RESP =
             "分页data: pageNum, pageSize, total, pages, list。";
     static final String WEBHOOK_TYPE =
-            "webhookType:1企业微信机器人,2钉钉,3飞书,4Server酱,50bark,6企业微信应用,7腾讯轻联,8IFTTT,9集简云,10Gotify,11WxPusher,12自定义";
+            "webhookType:1企业微信机器人,2钉钉,3飞书,4Server酱,5bark,6企业微信应用,7腾讯轻联,8IFTTT,9集简云,10Gotify,11WxPusher,12自定义";
     static final String CHANNEL =
             "channel: wechat/cp/webhook/mail/sms/voice/extension/clawbot/cmcc/qq";
     static final String TOPIC_TYPE =
-            "topicType:0普通群组;1积分群组;2公开群组";
+            "topicType:1积分群组;2公开群组;3私密群组";
     static final String FORWARD_SOURCE =
             "sourceType:0全部,1消息接口,2邮件";
     static final String FORWARD_MODE =

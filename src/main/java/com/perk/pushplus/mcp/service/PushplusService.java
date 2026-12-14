@@ -7,11 +7,11 @@ import org.springframework.util.StringUtils;
 
 import com.perk.pushplus.mcp.dto.SendDto;
 import com.perk.pushplus.mcp.properties.PushplusProperties;
-import com.perk.pushplus.mcp.vo.ResultVo;
 
 import cn.hutool.http.HttpRequest;
 import cn.hutool.http.HttpResponse;
 import cn.hutool.json.JSONArray;
+import cn.hutool.json.JSONNull;
 import cn.hutool.json.JSONObject;
 import cn.hutool.json.JSONUtil;
 import jakarta.annotation.Resource;
@@ -63,21 +63,25 @@ public class PushplusService {
                 .timeout(SEND_TIMEOUT_MS)
                 .execute();
         String result = response.body();
-
-        ResultVo resultVo = JSONUtil.toBean(result, ResultVo.class);
-        if (resultVo != null) {
-            String msg = resultVo.getMsg();
-            if (resultVo.getCode() == 200) {
-                msg += "消息流水号:" + resultVo.getData();
-            }
-            return msg;
+        if (!JSONUtil.isTypeJSONObject(result)) {
+            return "请求失败";
         }
-        return "请求失败";
+
+        JSONObject jsonResult = JSONUtil.parseObj(result);
+        int code = jsonResult.getInt("code", -1);
+        String msg = jsonResult.getStr("msg", "");
+        Object data = jsonResult.get("data");
+        if (code != 200) {
+            return failure(msg, data);
+        }
+        // 消息规则把一条消息转发到多个渠道时，data 是英文逗号拼接的多个流水号
+        return msg + "，消息流水号:" + data;
     }
 
     @Tool(description = "通过pushplus同时向多个渠道发送消息（对应 /batchSend 接口）。" +
             "channel 多个用逗号隔开（最多5个），option 与 channel 一一对应。" +
-            "成功返回各渠道流水号，失败返回具体原因。form/doc/excel/webdiff 模板必须同时传 pushId。")
+            "成功返回各渠道流水号，失败返回具体原因。form/doc/excel/webdiff 模板必须同时传 pushId。" +
+            "用户开启消息规则并命中时，实际发送渠道以规则为准，返回的渠道可能与请求的不同，这不是发送异常。")
     public String batchSend(@ToolParam(description = "多渠道发送消息参数，字段：" +
             "token(用户token或消息token，可选)，" +
             "title(消息标题，可选)，" +
@@ -112,20 +116,30 @@ public class PushplusService {
         int code = jsonResult.getInt("code", -1);
         String msg = jsonResult.getStr("msg", "");
 
+        Object data = jsonResult.get("data");
         if (code == 200) {
-            JSONArray dataArray = jsonResult.getJSONArray("data");
             StringBuilder sb = new StringBuilder(msg);
-            if (dataArray != null) {
-                for (int i = 0; i < dataArray.size(); i++) {
-                    JSONObject item = dataArray.getJSONObject(i);
-                    sb.append("\n渠道:").append(item.getStr("channel"))
-                            .append(", 流水号:").append(item.getStr("shortCode"))
-                            .append(", 状态:").append(item.getStr("message"));
-                }
-            }
-            return sb.toString();
+            return data instanceof JSONArray dataArray ? appendChannelResults(sb, dataArray) : sb.toString();
         }
-        return "请求失败:" + msg;
+        return failure(msg, data);
+    }
+
+    private String appendChannelResults(StringBuilder sb, JSONArray dataArray) {
+        for (int i = 0; i < dataArray.size(); i++) {
+            JSONObject item = dataArray.getJSONObject(i);
+            sb.append("\n渠道:").append(item.getStr("channel"))
+                    .append(", 流水号:").append(item.getStr("shortCode"))
+                    .append(", 状态:").append(item.getStr("message"));
+        }
+        return sb.toString();
+    }
+
+    /** 失败时 msg 只是返回码的通用说明，具体原因在 data 里。 */
+    private String failure(String msg, Object data) {
+        if (data == null || data instanceof JSONNull || "".equals(data)) {
+            return "请求失败:" + msg;
+        }
+        return "请求失败:" + msg + "，原因:" + data;
     }
 
     private String validatePushId(SendDto sendDto) {

@@ -38,7 +38,7 @@ public class OpenMessageService extends OpenToolSupport {
         return run(() -> openApiClient.get("/open/message/sendMessageResult", query("shortCode", shortCode)));
     }
 
-    @Tool(description = "DELETE /open/message/deleteMessage - 高风险：删除后所有接收人均无法查看且无法撤销。"
+    @Tool(description = "DELETE /open/message/deleteMessage - 删除自己接收到的这条消息记录，无法撤销；不会删除其他用户收到的消息，即使消息是由你发出的。"
             + OpenApiDocs.RESULT)
     public String openMessageDelete(
             @ToolParam(description = "消息短链码") String shortCode) {

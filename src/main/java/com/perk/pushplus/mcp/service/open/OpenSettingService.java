@@ -13,7 +13,11 @@ public class OpenSettingService extends OpenToolSupport {
         super(openApiClient);
     }
 
-    @Tool(description = "GET /open/setting/getUserSettings - 已废弃，请用listUserDefault。" + OpenApiDocs.RESULT)
+    @Tool(description = "GET /open/setting/getUserSettings - 获取功能设置；修改各开关前先调用以读取当前值。" + OpenApiDocs.RESULT
+            + "data: defaultChannel(用户令牌默认渠道,只读,改用add/editUserDefault),defaultChannelTxt,defaultWebhook,"
+            + "sendLimit(系统发送限制,只读:0无限制/1禁止发送/2限制微信/21限制单发微信/22限制群发微信),"
+            + "recevieLimit(0接收全部/1不接收),sendType(打开方式0 H5/1小程序),isSend(0禁用/1启用),"
+            + "showIp(0隐藏/1显示),extension(微信消息转发,按位:0关闭/1插件/2App/3插件+App)。")
     public String openSettingGetUserSettings() {
         return run(() -> openApiClient.get("/open/setting/getUserSettings", null));
     }
@@ -60,13 +64,14 @@ public class OpenSettingService extends OpenToolSupport {
     }
 
     @Tool(description = "POST /open/setting/editUserDefault - 修改默认配置。"
-            + "必填: id,channel,tokenId；可选option/pre。" + OpenApiDocs.RESULT + "data: 如修改成功。")
+            + "必填: id,channel；可选option/pre/tokenId。整体覆盖：option/pre不传即清空，tokenId不传保持原令牌。"
+            + OpenApiDocs.RESULT + "data: 如修改成功。")
     public String openSettingEditUserDefault(
             @ToolParam(description = "默认配置编号") Long id,
             @ToolParam(description = OpenApiDocs.CHANNEL) String channel,
-            @ToolParam(description = "渠道参数", required = false) String option,
-            @ToolParam(description = "预处理编码", required = false) String pre,
-            @ToolParam(description = "消息令牌id；用户令牌为0") Long tokenId) {
+            @ToolParam(description = "渠道参数；不传即清空", required = false) String option,
+            @ToolParam(description = "预处理编码；不传即清空", required = false) String pre,
+            @ToolParam(description = "消息令牌id；用户令牌为0；不传保持原令牌", required = false) Long tokenId) {
         JSONObject body = new JSONObject();
         body.set("id", id);
         body.set("channel", channel);
@@ -102,9 +107,15 @@ public class OpenSettingService extends OpenToolSupport {
                 query("openMessageType", openMessageType)));
     }
 
-    @Tool(description = "GET /open/setting/extension - 插件转发。forward:0否/1是(微信消息同步插件与桌面应用)。"
+    @Tool(description = "GET /open/setting/extension - 微信渠道消息转发(同步浏览器插件/App)。forward按位:0关闭/1插件/2App/3插件+App。"
             + OpenApiDocs.RESULT)
-    public String openSettingExtension(@ToolParam(description = "0:否，1:是") Integer forward) {
+    public String openSettingExtension(@ToolParam(description = "按位组合：0关闭，1浏览器插件，2App，3插件+App") Integer forward) {
         return run(() -> openApiClient.get("/open/setting/extension", query("forward", forward)));
+    }
+
+    @Tool(description = "GET /open/setting/showIp - 修改消息详情中是否显示发送方IP。showIp:0隐藏/1显示。"
+            + OpenApiDocs.RESULT)
+    public String openSettingShowIp(@ToolParam(description = "0:隐藏，1:显示") Integer showIp) {
+        return run(() -> openApiClient.get("/open/setting/showIp", query("showIp", showIp)));
     }
 }

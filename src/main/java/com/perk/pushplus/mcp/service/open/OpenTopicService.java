@@ -54,8 +54,8 @@ public class OpenTopicService extends OpenToolSupport {
             @ToolParam(description = "加入后回复内容", required = false) String receiptMessage,
             @ToolParam(description = "微信公众号Id；默认pushplus公众号", required = false) String appId,
             @ToolParam(description = "群组图标", required = false) String icon,
-            @ToolParam(description = "0普通/1积分/2公开；默认0", required = false) Integer topicType,
-            @ToolParam(description = "积分群组订阅积分(按月)", required = false) Long price,
+            @ToolParam(description = "1积分/2公开/3私密；默认2", required = false) Integer topicType,
+            @ToolParam(description = "积分群组订阅积分(按月)，整数；默认0", required = false) Long price,
             @ToolParam(description = "一句话介绍", required = false) String topicDescribe) {
         JSONObject body = new JSONObject();
         body.set("topicCode", topicCode);
